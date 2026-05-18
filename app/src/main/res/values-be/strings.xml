@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium функцыя</string>
     <string name="purchase_premium">Набыць</string>
     <string name="premium_features_unlocked">Premium функцыі разблакаваны!</string>
-    <string name="empty_history_text"> Гісторыя зарадкі пустая! Калі ласка, зарадзіце акумулятар да поўных 100% (Статус: зараджана)</string>
+    <string name="empty_history_text" formatted="false"> Гісторыя зарадкі пустая! Калі ласка, зарадзіце акумулятар да поўных 100% (Статус: зараджана)</string>
     <string name="show_battery_information">Паказваць інфармацыю аб акумулятары</string>
     <string name="service_is_running">Служба запушчана</string>
     <string name="text_font">Шрыфт тэксту (Зарадка/Разрадка/Апошняя зарадка/Знос/Гісторыя)</string>

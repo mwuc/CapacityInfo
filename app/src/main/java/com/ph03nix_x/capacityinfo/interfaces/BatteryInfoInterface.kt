@@ -14,6 +14,7 @@ import com.ph03nix_x.capacityinfo.helpers.TimeHelper
 import com.ph03nix_x.capacityinfo.services.CapacityInfoService.Companion.NOMINAL_BATTERY_VOLTAGE
 import com.ph03nix_x.capacityinfo.utilities.Constants
 import com.ph03nix_x.capacityinfo.utilities.Constants.CHARGING_VOLTAGE_WATT
+import com.ph03nix_x.capacityinfo.utilities.InstallSourceHelper
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.CAPACITY_ADDED
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.CURRENT_CAPACITY_LAST_CHARGE
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.DESIGN_CAPACITY
@@ -662,9 +663,9 @@ interface BatteryInfoInterface {
 
     @Suppress("DEPRECATION")
     private fun isInstalledFromGooglePlay(context: Context) =
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            Constants.GOOGLE_PLAY_PACKAGE_NAME == context.packageManager.getInstallSourceInfo(
-                context.packageName).installingPackageName
-        else Constants.GOOGLE_PLAY_PACKAGE_NAME == context.packageManager
-            .getInstallerPackageName(context.packageName)
+        InstallSourceHelper.isAllowedInstallSource(
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+            else context.packageManager.getInstallerPackageName(context.packageName)
+        )
 }

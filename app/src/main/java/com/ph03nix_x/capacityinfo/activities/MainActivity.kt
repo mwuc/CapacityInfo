@@ -16,6 +16,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -95,8 +96,8 @@ class MainActivity : AppCompatActivity(), BatteryInfoInterface, SettingsInterfac
     private var isRestoreImportSettings = false
 
     private var prefArrays: HashMap<*, *>? = null
-    private var showNotInstalledFromGPDialog: MaterialAlertDialogBuilder? = null
-    private var showRequestNotificationPermissionDialog: MaterialAlertDialogBuilder? = null
+    private var showNotInstalledFromGPDialog: AlertDialog? = null
+    private var showRequestNotificationPermissionDialog: AlertDialog? = null
 
     val updateFlowResultLauncher = registerForActivityResult(ActivityResultContracts
         .StartIntentSenderForResult()) { _ -> }
@@ -260,8 +261,7 @@ class MainActivity : AppCompatActivity(), BatteryInfoInterface, SettingsInterfac
                         }
                     }
                     setCancelable(false)
-                    show()
-                }
+                }.show()
             return
         }
 
@@ -354,7 +354,7 @@ class MainActivity : AppCompatActivity(), BatteryInfoInterface, SettingsInterfac
 
         if (prefArrays != null) importSettings(prefArrays)
 
-        if(isGooglePlay)
+        if(isGooglePlay && ServiceHelper.canStartForegroundService(this))
             ServiceHelper.startService(this, CapacityInfoService::class.java)
 
         if (pref.getBoolean(
@@ -426,6 +426,8 @@ class MainActivity : AppCompatActivity(), BatteryInfoInterface, SettingsInterfac
     }
 
     override fun onStop() {
+        showRequestNotificationPermissionDialog?.dismiss()
+        showRequestNotificationPermissionDialog = null
         showRequestIgnoringBatteryOptimizationsDialog = null
         super.onStop()
     }
@@ -434,7 +436,10 @@ class MainActivity : AppCompatActivity(), BatteryInfoInterface, SettingsInterfac
         instance = null
         fragment = null
         premiumActivity = null
+        showNotInstalledFromGPDialog?.dismiss()
         showNotInstalledFromGPDialog = null
+        showRequestNotificationPermissionDialog?.dismiss()
+        showRequestNotificationPermissionDialog = null
         showFaqDialog = null
         if (!isRecreate) {
             tempFragment = null
@@ -466,8 +471,7 @@ class MainActivity : AppCompatActivity(), BatteryInfoInterface, SettingsInterfac
                         }
                     }
                     setCancelable(false)
-                    show()
-                }
+                }.show()
     }
 
     private fun checkBatteryOptimizations() {

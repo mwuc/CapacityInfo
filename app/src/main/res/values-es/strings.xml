@@ -242,7 +242,7 @@
     <string name="premium_feature">Función Premium</string>
     <string name="purchase_premium">Comprar</string>
     <string name="premium_features_unlocked">Funciones premium desbloqueadas!</string>
-    <string name="empty_history_text">¡El historial de cargas está vacío! Por favor, cargue la batería al 100% (Estado: Cargado)</string>
+    <string name="empty_history_text" formatted="false">¡El historial de cargas está vacío! Por favor, cargue la batería al 100% (Estado: Cargado)</string>
     <string name="show_battery_information">Mostrar información de la batería</string>
     <string name="service_is_running">El servicio se está ejecutando</string>
     <string name="text_font">Fuente de texto (carga/descarga/desgaste/Historia)</string>

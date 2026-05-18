@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium функция</string>
     <string name="purchase_premium">Купува</string>
     <string name="premium_features_unlocked">Premium функциите са отключени!</string>
-    <string name="empty_history_text">Историята зарядки празен! Моля, заредете батерията до пълни 100% (Състояние: Заредена)</string>
+    <string name="empty_history_text" formatted="false">Историята зарядки празен! Моля, заредете батерията до пълни 100% (Състояние: Заредена)</string>
     <string name="show_battery_information">Показване на информация за батерията</string>
     <string name="service_is_running">Обслужване стартира</string>
     <string name="text_font">Шрифт на текста (Зареждане/Разреждане/Последно зареждане/Износване/Историята)</string>

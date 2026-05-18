@@ -242,7 +242,7 @@
     <string name="premium_feature">प्रीमियम सुविधा</string>
     <string name="purchase_premium">खरीदें</string>
     <string name="premium_features_unlocked">प्रीमियम सुविधाएँ अनलॉक!</string>
-    <string name="empty_history_text">चार्ज का इतिहास खाली है! कृपया, बैटरी को पूरा 100% तक चार्ज करें (स्थिति: चार्ज)</string>
+    <string name="empty_history_text" formatted="false">चार्ज का इतिहास खाली है! कृपया, बैटरी को पूरा 100% तक चार्ज करें (स्थिति: चार्ज)</string>
     <string name="show_battery_information">बैटरी जानकारी दिखाएं</string>
     <string name="service_is_running">सर्विस चल रही है</string>
     <string name="text_font">टेक्स्ट फ़ॉन्ट (चार्ज/डिस्चार्ज/पिछला चार्ज/वियर/इतिहास)</string>

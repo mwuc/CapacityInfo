@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium funkcija</string>
     <string name="purchase_premium">Iegādāties</string>
     <string name="premium_features_unlocked">Premium funkcijas atbloķētas!</string>
-    <string name="empty_history_text">Uzlāžu vēsture ir tukša! Lūdzu, uzlādējiet akumulatoru līdz 100% (Statuss: Uzlādēts)</string>
+    <string name="empty_history_text" formatted="false">Uzlāžu vēsture ir tukša! Lūdzu, uzlādējiet akumulatoru līdz 100% (Statuss: Uzlādēts)</string>
     <string name="show_battery_information">Rādīt akumulatora informāciju</string>
     <string name="service_is_running">Pakalpojums darbojas</string>
     <string name="text_font">Teksta fonts (Uzlāde/Izlāde/Pēdējā uzlāde/Nolietojums/Vēsture)</string>

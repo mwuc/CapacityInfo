@@ -13,6 +13,7 @@ import com.ph03nix_x.capacityinfo.helpers.ThemeHelper
 import com.ph03nix_x.capacityinfo.interfaces.PremiumInterface
 import com.ph03nix_x.capacityinfo.interfaces.PremiumInterface.Companion.premiumContext
 import com.ph03nix_x.capacityinfo.utilities.Constants
+import com.ph03nix_x.capacityinfo.utilities.InstallSourceHelper
 import java.io.Serializable
 import kotlin.system.exitProcess
 
@@ -33,11 +34,12 @@ class MainApp : Application(), PremiumInterface {
 
         @Suppress("DEPRECATION")
         fun isGooglePlay(context: Context) =
-            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                Constants.GOOGLE_PLAY_PACKAGE_NAME == context.packageManager.getInstallSourceInfo(
-                    context.packageName).installingPackageName
-            else Constants.GOOGLE_PLAY_PACKAGE_NAME == context.packageManager
-                .getInstallerPackageName(context.packageName)
+            InstallSourceHelper.isAllowedInstallSource(
+                if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                    context.packageManager.getInstallSourceInfo(context.packageName)
+                        .installingPackageName
+                else context.packageManager.getInstallerPackageName(context.packageName)
+            )
 
         fun restartApp(context: Context, prefArrays: HashMap<String, Any?>) {
 

@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium özellik</string>
     <string name="purchase_premium">Satın Al</string>
     <string name="premium_features_unlocked">Premium özelliklerin kilidi açıldı!</string>
-    <string name="empty_history_text">Şarj geçmişi boş! Lütfen pili %100 tam şarj edin (Durum: Şarj Edildi)</string>
+    <string name="empty_history_text" formatted="false">Şarj geçmişi boş! Lütfen pili %100 tam şarj edin (Durum: Şarj Edildi)</string>
     <string name="show_battery_information">Pil Bilgilerini Göster</string>
     <string name="service_is_running">Servis çalışıyor</string>
     <string name="text_font">Metin Yazı Tipi (Şarj/Deşarj/Son Şarj/Aşınma/Geçmiş)</string>

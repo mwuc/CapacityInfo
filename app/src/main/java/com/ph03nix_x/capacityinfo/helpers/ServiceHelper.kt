@@ -4,14 +4,17 @@ import android.annotation.SuppressLint
 import android.app.ForegroundServiceStartNotAllowedException
 import android.app.job.JobInfo
 import android.app.job.JobScheduler
+import android.Manifest
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET
 import android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED
 import android.net.NetworkRequest
 import android.os.Build
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import com.ph03nix_x.capacityinfo.MainApp
 import com.ph03nix_x.capacityinfo.services.CapacityInfoService
@@ -34,6 +37,7 @@ object ServiceHelper {
         CoroutineScope(Dispatchers.Main).launch{
             try {
                 if(serviceName == CapacityInfoService::class.java) {
+                    if(!canStartForegroundService(context)) return@launch
                     isStartedCapacityInfoService = true
                     context.startForegroundService(Intent(context, serviceName))
                     delay(1.seconds)
@@ -57,6 +61,10 @@ object ServiceHelper {
     fun isStartedCapacityInfoService() = isStartedCapacityInfoService
 
     fun isStartedOverlayService() = isStartedOverlayService
+
+    fun canStartForegroundService(context: Context) = Build.VERSION.SDK_INT <
+            Build.VERSION_CODES.TIRAMISU || ContextCompat.checkSelfPermission(context,
+        Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     @SuppressLint("ImplicitSamInstance")
     fun stopService(context: Context, serviceName: Class<*>) =

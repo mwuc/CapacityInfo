@@ -45,6 +45,7 @@ import com.ph03nix_x.capacityinfo.receivers.UnpluggedReceiver
 import com.ph03nix_x.capacityinfo.utilities.Constants
 import com.ph03nix_x.capacityinfo.utilities.Constants.IS_NOTIFY_FULL_CHARGE_REMINDER_JOB_ID
 import com.ph03nix_x.capacityinfo.utilities.Constants.SERVICE_WAKELOCK_TIMEOUT
+import com.ph03nix_x.capacityinfo.utilities.InstallSourceHelper
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.BATTERY_LEVEL_NOTIFY_CHARGED
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.BATTERY_LEVEL_NOTIFY_DISCHARGED
@@ -543,8 +544,9 @@ class CapacityInfoService : Service(), NotificationInterface, BatteryInfoInterfa
 
     @Suppress("DEPRECATION")
     private fun isInstalledFromGooglePlay() =
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            Constants.GOOGLE_PLAY_PACKAGE_NAME == packageManager.getInstallSourceInfo(packageName)
-                .installingPackageName
-        else Constants.GOOGLE_PLAY_PACKAGE_NAME == packageManager.getInstallerPackageName(packageName)
+        InstallSourceHelper.isAllowedInstallSource(
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                packageManager.getInstallSourceInfo(packageName).installingPackageName
+            else packageManager.getInstallerPackageName(packageName)
+        )
 }

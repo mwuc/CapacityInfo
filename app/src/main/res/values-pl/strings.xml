@@ -242,7 +242,7 @@
     <string name="premium_feature">Funkcja Premium</string>
     <string name="purchase_premium">Zakup</string>
     <string name="premium_features_unlocked">Odblokowane funkcje premium!</string>
-    <string name="empty_history_text">Historia ładowań jest pusta! Proszę naładować baterię do pełna w 100% (Stan: Naładowany)</string>
+    <string name="empty_history_text" formatted="false">Historia ładowań jest pusta! Proszę naładować baterię do pełna w 100% (Stan: Naładowany)</string>
     <string name="show_battery_information">Pokaż informacje o baterii</string>
     <string name="service_is_running">Serwis jest uruchomiona</string>
     <string name="text_font">Czcionka tekstu (Ładowarka/Rozładunek/Ostatni ładunek/Zużycie/Historia)</string>

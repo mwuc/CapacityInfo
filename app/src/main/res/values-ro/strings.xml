@@ -242,7 +242,7 @@
     <string name="premium_feature">Caracteristica Premium</string>
     <string name="purchase_premium">Cumpărare</string>
     <string name="premium_features_unlocked">Caracteristici premium deblocate!</string>
-    <string name="empty_history_text">Historia taxelor este goală! Vă rugăm să încărcați bateria până la 100% (Stare: Încărcată)</string>
+    <string name="empty_history_text" formatted="false">Historia taxelor este goală! Vă rugăm să încărcați bateria până la 100% (Stare: Încărcată)</string>
     <string name="show_battery_information">Afișați informații despre baterie</string>
     <string name="service_is_running">Serviciul rulează</string>
     <string name="text_font">Font (încărcare/Descărcare/Ultima încărcare/Uzură/Istorie)</string>

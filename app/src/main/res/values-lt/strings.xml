@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium funkcija</string>
     <string name="purchase_premium">Pirkti</string>
     <string name="premium_features_unlocked">Premium funkcijos atrakintos!</string>
-    <string name="empty_history_text">Įkrovimų istorija tuščia! Prašome įkrauti bateriją iki 100% (Būsena: Įkrauta)</string>
+    <string name="empty_history_text" formatted="false">Įkrovimų istorija tuščia! Prašome įkrauti bateriją iki 100% (Būsena: Įkrauta)</string>
     <string name="show_battery_information">Rodyti baterijos informaciją</string>
     <string name="service_is_running">Paslauga veikia</string>
     <string name="text_font">Šriftas (Įkrovimas/Iškrovimas/Pask. įkrovimas/Nusidėvėjimas/Istorija)</string>

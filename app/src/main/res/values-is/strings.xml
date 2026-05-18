@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium eiginleiki</string>
     <string name="purchase_premium">Kaupa</string>
     <string name="premium_features_unlocked">Premium eiginleikar opnaðir!</string>
-    <string name="empty_history_text">Hleðslusagan er tóm! Vinsamlegast hlaðið í 100% (Staða: Hlaðin)</string>
+    <string name="empty_history_text" formatted="false">Hleðslusagan er tóm! Vinsamlegast hlaðið í 100% (Staða: Hlaðin)</string>
     <string name="show_battery_information">Sýna rafhlöðuupplýsingar</string>
     <string name="service_is_running">Þjónustan er í gangi</string>
     <string name="text_font">Leturgerð (Hleðsla/Slit/Saga)</string>

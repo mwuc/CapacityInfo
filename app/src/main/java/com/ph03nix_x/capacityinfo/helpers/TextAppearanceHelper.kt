@@ -9,7 +9,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.TypefaceCompat
 import com.ph03nix_x.capacityinfo.R
 import com.ph03nix_x.capacityinfo.interfaces.PremiumInterface
-import com.ph03nix_x.capacityinfo.utilities.Constants
+import com.ph03nix_x.capacityinfo.utilities.InstallSourceHelper
 
 object TextAppearanceHelper : PremiumInterface {
 
@@ -27,11 +27,11 @@ object TextAppearanceHelper : PremiumInterface {
 
     @Suppress("DEPRECATION")
     private fun isInstalledFromGooglePlay(context: Context) =
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            Constants.GOOGLE_PLAY_PACKAGE_NAME == context.packageManager.getInstallSourceInfo(
-                context.packageName).installingPackageName
-        else Constants.GOOGLE_PLAY_PACKAGE_NAME == context.packageManager
-            .getInstallerPackageName(context.packageName)
+        InstallSourceHelper.isAllowedInstallSource(
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+            else context.packageManager.getInstallerPackageName(context.packageName)
+        )
 
     fun setTextAppearance(context: Context, textView: AppCompatTextView, textStylePref: String?,
                           textFontPref: String?, textSizePref: String?) {

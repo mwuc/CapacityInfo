@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium funkcija</string>
     <string name="purchase_premium">Kupi</string>
     <string name="premium_features_unlocked">Premium funkcije so odklenjene!</string>
-    <string name="empty_history_text">Zgodovina polnjenj je prazna! Prosimo, napolnite baterijo do 100 % (Status: Napolnjeno)</string>
+    <string name="empty_history_text" formatted="false">Zgodovina polnjenj je prazna! Prosimo, napolnite baterijo do 100 % (Status: Napolnjeno)</string>
     <string name="show_battery_information">Prikaži informacije o bateriji</string>
     <string name="service_is_running">Storitev deluje</string>
     <string name="text_font">Pisava (Polnjenje/Praznjenje/Zadnje polnjenje/Obraba/Zgodovina)</string>

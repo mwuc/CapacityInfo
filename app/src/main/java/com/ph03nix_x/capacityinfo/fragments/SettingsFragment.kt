@@ -26,6 +26,7 @@ import com.ph03nix_x.capacityinfo.interfaces.SettingsInterface
 import com.ph03nix_x.capacityinfo.interfaces.views.NavigationInterface
 import com.ph03nix_x.capacityinfo.services.CapacityInfoService
 import com.ph03nix_x.capacityinfo.utilities.Constants
+import com.ph03nix_x.capacityinfo.utilities.InstallSourceHelper
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.DESIGN_CAPACITY
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.IS_CAPACITY_IN_WH
@@ -759,9 +760,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SettingsInterface, DebugOpt
 
     @Suppress("DEPRECATION")
     private fun isInstalledFromGooglePlay() =
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            Constants.GOOGLE_PLAY_PACKAGE_NAME == requireContext().packageManager
-                .getInstallSourceInfo(requireContext().packageName).installingPackageName
-        else Constants.GOOGLE_PLAY_PACKAGE_NAME == requireContext().packageManager
-            .getInstallerPackageName(requireContext().packageName)
+        InstallSourceHelper.isAllowedInstallSource(
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                requireContext().packageManager.getInstallSourceInfo(requireContext().packageName)
+                    .installingPackageName
+            else requireContext().packageManager.getInstallerPackageName(requireContext().packageName)
+        )
 }

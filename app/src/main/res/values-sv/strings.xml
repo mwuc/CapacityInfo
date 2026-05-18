@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium-funktion</string>
     <string name="purchase_premium">Köp</string>
     <string name="premium_features_unlocked">Premium-funktioner upplåsta!</string>
-    <string name="empty_history_text">Laddningshistoriken är tom! Vänligen ladda batteriet till 100 % (Status: Laddad)</string>
+    <string name="empty_history_text" formatted="false">Laddningshistoriken är tom! Vänligen ladda batteriet till 100 % (Status: Laddad)</string>
     <string name="show_battery_information">Visa batteriinformation</string>
     <string name="service_is_running">Tjänsten körs</string>
     <string name="text_font">Typsnitt (Laddning/Urladdning/Senaste/Slitage/Historik)</string>

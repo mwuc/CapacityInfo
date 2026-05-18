@@ -24,6 +24,7 @@ import com.ph03nix_x.capacityinfo.services.CapacityInfoService
 import com.ph03nix_x.capacityinfo.services.OverlayService
 import com.ph03nix_x.capacityinfo.utilities.Constants
 import com.ph03nix_x.capacityinfo.utilities.Constants.NUMBER_OF_CYCLES_PATH
+import com.ph03nix_x.capacityinfo.utilities.InstallSourceHelper
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.IS_AVERAGE_CHARGE_DISCHARGE_CURRENT_OVERLAY
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.IS_AVERAGE_TEMPERATURE_OVERLAY
 import com.ph03nix_x.capacityinfo.utilities.PreferencesKeys.IS_BATTERY_HEALTH_OVERLAY
@@ -516,11 +517,12 @@ class OverlayFragment : PreferenceFragmentCompat(), BatteryInfoInterface, Overla
 
     @Suppress("DEPRECATION")
     private fun isInstalledFromGooglePlay() =
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            Constants.GOOGLE_PLAY_PACKAGE_NAME == requireContext().packageManager
-                .getInstallSourceInfo(requireContext().packageName).installingPackageName
-        else Constants.GOOGLE_PLAY_PACKAGE_NAME == requireContext().packageManager
-            .getInstallerPackageName(requireContext().packageName)
+        InstallSourceHelper.isAllowedInstallSource(
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                requireContext().packageManager.getInstallSourceInfo(requireContext().packageName)
+                    .installingPackageName
+            else requireContext().packageManager.getInstallerPackageName(requireContext().packageName)
+        )
 
     private fun getOverlayLocationSummary(): CharSequence? {
         if(pref.getString(OVERLAY_LOCATION, "${resources.getInteger(

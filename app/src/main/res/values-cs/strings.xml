@@ -242,7 +242,7 @@
     <string name="premium_feature">Funkce Premium</string>
     <string name="purchase_premium">Zakoupit</string>
     <string name="premium_features_unlocked">Funkce Premium odemčeny!</string>
-    <string name="empty_history_text">Historie nabíjení je prázdná! Prosím, nabijte baterii na 100%(Stav: Nabito)</string>
+    <string name="empty_history_text" formatted="false">Historie nabíjení je prázdná! Prosím, nabijte baterii na 100%(Stav: Nabito)</string>
     <string name="show_battery_information">Zobrazit informace o baterii</string>
     <string name="service_is_running">Služba běží</string>
     <string name="text_font">Písmo textu (Nabíjení/Vybíjení/Poslední nabití/Opotřebení/Historie)</string>

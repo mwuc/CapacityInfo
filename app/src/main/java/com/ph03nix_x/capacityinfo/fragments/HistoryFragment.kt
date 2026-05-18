@@ -23,6 +23,7 @@ import com.ph03nix_x.capacityinfo.helpers.HistoryHelper
 import com.ph03nix_x.capacityinfo.interfaces.PremiumInterface
 import com.ph03nix_x.capacityinfo.interfaces.views.MenuInterface
 import com.ph03nix_x.capacityinfo.utilities.Constants
+import com.ph03nix_x.capacityinfo.utilities.InstallSourceHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -305,9 +306,10 @@ class HistoryFragment : Fragment(R.layout.history_fragment), MenuInterface {
 
     @Suppress("DEPRECATION")
     private fun isInstalledFromGooglePlay() =
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            Constants.GOOGLE_PLAY_PACKAGE_NAME == requireContext().packageManager
-                .getInstallSourceInfo(requireContext().packageName).installingPackageName
-        else Constants.GOOGLE_PLAY_PACKAGE_NAME == requireContext().packageManager
-            .getInstallerPackageName(requireContext().packageName)
+        InstallSourceHelper.isAllowedInstallSource(
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                requireContext().packageManager.getInstallSourceInfo(requireContext().packageName)
+                    .installingPackageName
+            else requireContext().packageManager.getInstallerPackageName(requireContext().packageName)
+        )
 }

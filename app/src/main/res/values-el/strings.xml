@@ -242,7 +242,7 @@
     <string name="premium_feature">Λειτουργία Premium</string>
     <string name="purchase_premium">Αγορά</string>
     <string name="premium_features_unlocked">Οι λειτουργίες Premium ξεκλειδώθηκαν!</string>
-    <string name="empty_history_text">Το ιστορικό φορτίσεων είναι άδειο! Παρακαλώ, φορτίστε την μπαταρία πλήρως στο 100% (Κατάσταση: Φορτισμένη)</string>
+    <string name="empty_history_text" formatted="false">Το ιστορικό φορτίσεων είναι άδειο! Παρακαλώ, φορτίστε την μπαταρία πλήρως στο 100% (Κατάσταση: Φορτισμένη)</string>
     <string name="show_battery_information">Εμφάνιση Πληροφοριών Μπαταρίας</string>
     <string name="service_is_running">Η υπηρεσία εκτελείται</string>
     <string name="text_font">Γραμματοσειρά Κειμένου (Φόρτιση/Εκφόρτιση/Τελευταία Φόρτιση/Φθορά/Ιστορικό)</string>

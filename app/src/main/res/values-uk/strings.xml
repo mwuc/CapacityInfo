@@ -242,7 +242,7 @@
     <string name="premium_feature">Premium функція</string>
     <string name="purchase_premium">Придбати</string>
     <string name="premium_features_unlocked">Premium функції розблоковані!</string>
-    <string name="empty_history_text">Історія заряджання порожня! Будь ласка, зарядіть акумулятор до повних 100% (Статус: Заряджено)</string>
+    <string name="empty_history_text" formatted="false">Історія заряджання порожня! Будь ласка, зарядіть акумулятор до повних 100% (Статус: Заряджено)</string>
     <string name="show_battery_information">Показувати інформацію про акумулятор</string>
     <string name="service_is_running">Службу запущено</string>
     <string name="text_font">Шрифт тексту (Зарядка/Розрядка/Остання зарядка/Знос/Історія)</string>
